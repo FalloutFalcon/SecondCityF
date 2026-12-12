@@ -16,6 +16,8 @@
 		/datum/job_department/clinic,
 	)
 
+	tgui_icon = FA_ICON_USER_MD
+
 	known_contacts = list(
 		JOB_DOCTOR,
 		JOB_PRIMOGEN_MALKAVIAN
@@ -37,7 +39,7 @@
 	gloves = /obj/item/clothing/gloves/vampire/latex
 	l_pocket = /obj/item/smartphone/clinic_director
 	r_pocket = /obj/item/vamp/keys/clinics_director
-	backpack_contents = list(/obj/item/card/credit=1, /obj/item/storage/medkit/darkpack/doctor=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/storage/medkit/darkpack/doctor=1)
 
 	backpack = /obj/item/storage/backpack
 	satchel = /obj/item/storage/backpack/satchel

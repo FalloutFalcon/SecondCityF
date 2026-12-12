@@ -99,6 +99,11 @@
 #define RADIO_TOKEN_ENDRON ":d"
 #define RADIO_COLOR_ENDRON "#ff4800"
 
+#define RADIO_CHANNEL_CORAX "Helios"
+#define RADIO_KEY_CORAX "x"
+#define RADIO_TOKEN_CORAX ":x"
+#define RADIO_COLOR_CORAX "#1d307c"
+
 // DARKPACK EDIT ADD END
 
 #define RADIO_CHANNEL_CTF_RED "Red Team"
@@ -159,6 +164,7 @@
 #define FREQ_CAMARILLA 1507 // Camarilla comms frequency, purple
 #define FREQ_ANARCH 1509 // Anarch comms frequency, dark orange
 #define FREQ_ENDRON 1511 // Endron comms frequency, orange
+#define FREQ_CORAX 1513 // Corax comms frequency, blueish purple
 // DARKPACK EDIT ADD END
 
 #define MAX_FREE_FREQ 1599 // -------------------------------------------------
@@ -215,3 +221,13 @@
 /// Past this amount of compression, the resulting gibberish will actually
 /// replace characters, making it even harder to understand.
 #define COMPRESSION_REPLACE_CHARACTER_THRESHOLD 30
+
+// Voice description defines (mainly used to indicate gender at the moment).
+/// Description for a plural voice.
+#define VOICE_DESCRIPTION_PLURAL "Their voice sounds gender neutral."
+/// Description for a gender neutral voice.
+#define VOICE_DESCRIPTION_NEUTER "Its voice sounds gender neutral."
+/// Description for a feminine voice.
+#define VOICE_DESCRIPTION_FEMININE "Her voice sounds feminine."
+/// Description for a masculine voice.
+#define VOICE_DESCRIPTION_MASCULINE "His voice sounds masculine."

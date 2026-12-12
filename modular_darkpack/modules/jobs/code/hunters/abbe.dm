@@ -27,6 +27,8 @@
 
 	allowed_splats = list(SPLAT_NONE)
 
+	tgui_icon = FA_ICON_CROSS
+
 /datum/outfit/job/vampire/abbe
 	name = JOB_ABBE
 	jobtype = /datum/job/vampire/abbe
@@ -39,7 +41,7 @@
 	glasses = /obj/item/clothing/glasses/vampire/perception
 	r_pocket = /obj/item/vamp/keys/hunter
 	l_pocket = /obj/item/smartphone/abbe
-	backpack_contents = list(/obj/item/vampire_stake=1, /obj/item/intel_report=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/vampire_stake=1, /obj/item/intel_report=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit = 1)
 
 /datum/outfit/job/vampire/abbe/pre_equip(mob/living/carbon/human/H)
 	. = ..()

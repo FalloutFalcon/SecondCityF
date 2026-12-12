@@ -338,6 +338,24 @@
 	icon_state = "fbi"
 	armor_type = /datum/armor/vampire_jacket
 
+/obj/item/clothing/suit/vampire/jacket/cropped
+	name = "cropped black leather jacket"
+	desc = "A slightly more skimpy version of the classic punk-wear. Provides some kind of protection."
+	icon_state = "jacket1_cut"
+	armor_type = /datum/armor/vampire_jacket
+
+/obj/item/clothing/suit/vampire/jacket/red
+	name = "red leather jacket"
+	desc = "True clothing for any punk. Provides some kind of protection."
+	icon_state = "jacket3"
+	armor_type = /datum/armor/vampire_jacket
+
+/obj/item/clothing/suit/vampire/jacket/cropped/red
+	name = "cropped red leather jacket"
+	desc = "A slightly more skimpy version of the classic punk-wear. Provides some kind of protection."
+	icon_state = "jacket3_cut"
+	armor_type = /datum/armor/vampire_jacket
+
 /obj/item/clothing/suit/vampire/jacket/punk
 	icon_state = "punk"
 	armor_type = /datum/armor/punk_jacket
@@ -624,13 +642,13 @@
 //Pentex Overwear
 /obj/item/clothing/suit/vampire/pentex_labcoat
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "A crisp white labcoat. This one has the " + MAIN_EVIL_COMPANY + " International logo stiched onto the breast!"
+	desc = "A crisp white labcoat. This one has the " + MAIN_EVIL_COMPANY + " logo stiched onto the breast!"
 	icon_state = "pentex_closedlabcoat"
 	armor_type = /datum/armor/labcoat
 
 /obj/item/clothing/suit/vampire/pentex_labcoat_alt
 	name = "\improper " + MAIN_EVIL_COMPANY + " labcoat"
-	desc = "A crisp white labcoat. This one has a green trim and the " + MAIN_EVIL_COMPANY + " International logo stiched onto the breast!"
+	desc = "A crisp white labcoat. This one has a green trim and the " + MAIN_EVIL_COMPANY + " logo stiched onto the breast!"
 	icon_state = "pentex_labcoat_alt"
 	armor_type = /datum/armor/labcoat
 

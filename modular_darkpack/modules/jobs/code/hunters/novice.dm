@@ -16,6 +16,8 @@
 		/datum/job_department/society_of_leopold,
 	)
 
+	tgui_icon = FA_ICON_CROSS
+
 	known_contacts = list(
 		JOB_ABBE,
 		JOB_CONDOTTIERI,
@@ -36,7 +38,7 @@
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	r_pocket = /obj/item/vamp/keys/hunter
 	l_pocket = /obj/item/smartphone/novice
-	backpack_contents = list(/obj/item/camera=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/camera=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit = 1)
 
 
 /datum/outfit/job/vampire/novice/pre_equip(mob/living/carbon/human/H)

@@ -12,6 +12,8 @@
 		/datum/job_department/sabbat,
 	)
 
+	tgui_icon = FA_ICON_CROSS
+
 	exp_requirements = EXP_REQ_HEAD
 	exp_required_type_department = EXP_TYPE_SABBAT
 
@@ -26,7 +28,7 @@
 	)
 
 /datum/antagonist/sabbatist/ductus
-	antag_hud_name = "ductus_priest"
+	antag_hud_name = "ductus"
 
 /datum/outfit/job/vampire/sabbatductus
 	name = JOB_SABBAT_DUCTUS
@@ -34,7 +36,7 @@
 	l_pocket = /obj/item/smartphone/sabbat_ductus
 	r_pocket = /obj/item/vamp/keys/sabbat
 	uses_default_clan_clothes = TRUE
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1)
 
 /datum/outfit/job/vampire/sabbatductus/pre_equip(mob/living/carbon/human/H)
 	. = ..()

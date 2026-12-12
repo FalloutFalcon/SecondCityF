@@ -12,6 +12,8 @@
 	)
 	display_order = JOB_DISPLAY_ORDER_ARCHIVIST
 
+	tgui_icon = FA_ICON_BOX_ARCHIVE
+
 	description = "Keep a census of events and provide information to neonates. Listen to the Regent Carefully. Study blood magic and protect the chantry."
 	maximal_generation = 9
 	maximum_immortal_age = 200
@@ -37,4 +39,4 @@
 	r_pocket = /obj/item/vamp/keys/archive
 	l_pocket = /obj/item/smartphone/archivist
 	accessory = /obj/item/clothing/accessory/pocketprotector/full
-	backpack_contents = list(/obj/item/ritual_tome/arcane=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/ritual_tome/arcane=1, /obj/item/card/credit = 1)
