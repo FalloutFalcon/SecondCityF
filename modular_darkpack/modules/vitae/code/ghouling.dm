@@ -13,7 +13,6 @@
 	send_ghoul_vitae_consumption_message(owner)
 
 /mob/living/carbon/human/proc/attempt_fera_ghoul(mob/living/carbon/human/owner, reac_volume)
-	var/datum/splat/werewolf/shifter/shifter_splat = get_shifter_splat(src) //here be Abominations
 	var/datum/storyteller_roll/abomination_attempt/roll_datum = new()
 	var/roll_result = roll_datum.st_roll(owner, src)
 	switch(roll_result)
