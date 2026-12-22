@@ -14,20 +14,21 @@
 		/datum/job_department/clinic,
 	)
 
+	tgui_icon = FA_ICON_RADIO
+
 	allowed_splats = list(SPLAT_GHOUL, SPLAT_KINFOLK, SPLAT_NONE)
 	splat_slots = list(SPLAT_GHOUL = 1, SPLAT_KINFOLK = 1)
 
 	description = "Report emergencies to the correct emergency service."
 	minimum_masquerade = 0
-	known_contacts = list("Police Captain")
 
 /datum/outfit/job/vampire/dispatcher
-	name = "Dispatcher"
+	name = JOB_EMERGENCY_DISPATCHER
 	jobtype = /datum/job/vampire/dispatcher
 	uniform = /obj/item/clothing/under/vampire/office
 	ears = /obj/item/radio/headset/darkpack
 	shoes = /obj/item/clothing/shoes/vampire/businessblack
-	id = /obj/item/card/government
-	l_pocket = /obj/item/smartphone
-	r_pocket = /obj/item/vamp/keys/dispatch
-	backpack_contents = list(/obj/item/card/credit=1)
+	id = /obj/item/card/dispatcher
+	l_pocket = /obj/item/smartphone/dispatch
+	r_pocket = /obj/item/storage/wallet/darkpack
+	wallet_contents = list(/obj/item/vamp/keys/dispatch, /obj/item/card/credit = 1)

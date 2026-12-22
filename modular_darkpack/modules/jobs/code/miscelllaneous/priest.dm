@@ -12,6 +12,9 @@
 	departments_list = list(
 		/datum/job_department/church,
 	)
+
+	tgui_icon = FA_ICON_BOOK_BIBLE
+
 	allowed_splats = list(SPLAT_NONE, SPLAT_GHOUL, SPLAT_KINDRED)
 	allowed_clans = list(VAMPIRE_CLAN_LASOMBRA, VAMPIRE_CLAN_CAPPADOCIAN, VAMPIRE_CLAN_BANU_HAQIM_VIZIER) //Each have pretty big religious influences, so!
 	maximal_generation = 11
@@ -19,7 +22,7 @@
 	description = "Be the shepherd of the flock in " + CITY_NAME + ", lead them to salvation, piety and righteousness."
 
 	alt_titles = list(
-		"Priest",
+		JOB_PRIEST,
 		"Nun",
 		"Mother",
 		"Father",
@@ -31,14 +34,18 @@
 	)
 
 /datum/outfit/job/vampire/priest
-	name = "Priest"
+	name = JOB_PRIEST
 	jobtype = /datum/job/vampire/priest
 
 	uniform = /obj/item/clothing/under/vampire/graveyard
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	id = /obj/item/card/hunter
-	l_pocket = /obj/item/smartphone
-	r_pocket = /obj/item/flashlight
+	l_pocket = /obj/item/smartphone/priest
 	l_hand = /obj/item/vamp/keys/church
 	back = /obj/item/storage/backpack/satchel
-	backpack_contents = list(/obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/card/credit = 1, /obj/item/flashlight=1)
+
+/datum/outfit/job/vampire/priest/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.mind)
+		H.mind.set_holy_role(HOLY_ROLE_PRIEST)

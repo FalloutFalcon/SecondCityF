@@ -36,6 +36,7 @@
 #define FOOTSTEP_MOB_RUST "footstep_rust"
 #define FOOTSTEP_OBJ_MACHINE "footstep_machine"
 #define FOOTSTEP_OBJ_ROBOT "footstep_robot"
+#define FOOTSTEP_MOB_SYNTHETIC "footstep_synthetic"
 
 //priority defines for the footstep_override element
 #define STEP_SOUND_NO_PRIORITY 0
@@ -122,7 +123,7 @@ GLOBAL_LIST_INIT(footstep, list(
 		'modular_darkpack/modules/walls/sounds/asphalt1.ogg',
 		'modular_darkpack/modules/walls/sounds/asphalt2.ogg'), 75, 1),
 	FOOTSTEP_SNOW = list(list(
-		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 10, 1),
+		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 5, 1),
 	FOOTSTEP_TRAVA = list(list(
 		'modular_darkpack/modules/walls/sounds/trava1.ogg',
 		'modular_darkpack/modules/walls/sounds/trava2.ogg',
@@ -189,7 +190,7 @@ GLOBAL_LIST_INIT(barefootstep, list(
 		'sound/effects/footstep/hardbarefoot5.ogg'), 75, 1),
 	FOOTSTEP_SNOW = list(list(
 		'modular_darkpack/modules/walls/sounds/snow1.ogg',
-		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 75, 1),
+		'modular_darkpack/modules/walls/sounds/snow2.ogg'), 35, 1),
 	FOOTSTEP_TRAVA = list(list(
 		'modular_darkpack/modules/walls/sounds/trava1.ogg',
 		'modular_darkpack/modules/walls/sounds/trava2.ogg',
@@ -264,4 +265,18 @@ GLOBAL_LIST_INIT(heavyfootstep, list(
 		'sound/effects/meatslap.ogg'), 100, 0),
 ))
 
-#define SHOULD_DISABLE_FOOTSTEPS(source) ((SSlag_switch.measures[DISABLE_FOOTSTEPS] && !(HAS_TRAIT(source, TRAIT_BYPASS_MEASURES))) || HAS_TRAIT(source, TRAIT_SILENT_FOOTSTEPS))
+/// Check if the atom should not be playing foodsteps for whatever reason
+#define SHOULD_ATOM_DISABLE_FOOTSTEPS(source) ( FALSE \
+	|| (SSlag_switch.measures[DISABLE_FOOTSTEPS] && !HAS_TRAIT(source, TRAIT_BYPASS_MEASURES)) \
+	|| CHECK_MOVE_LOOP_FLAGS(source, MOVEMENT_LOOP_OUTSIDE_CONTROL) \
+	|| source.moving_diagonally == SECOND_DIAG_STEP \
+	|| (source.movement_type & (VENTCRAWLING | FLYING)) \
+	|| source.throwing \
+)
+
+/// Check if the mob should not be playing footsteps for whatever reason
+#define SHOULD_MOB_DISABLE_FOOTSTEPS(source) ( FALSE \
+	|| (iscarbon(source) && source.move_intent == MOVE_INTENT_WALK) \
+	|| !(source.mobility_flags & MOBILITY_MOVE) \
+	|| source.buckled \
+)

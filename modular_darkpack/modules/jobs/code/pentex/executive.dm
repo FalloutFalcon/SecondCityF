@@ -8,16 +8,14 @@
 	supervisors = "the Board and the Branch Lead"
 	req_admin_notify = 1
 	minimal_player_age = 25
-	exp_requirements = 150
-	exp_required_type = EXP_TYPE_SPIRAL
+	exp_requirements = EXP_REQ_HEAD
 	exp_required_type_department = EXP_TYPE_SPIRAL
-	exp_granted_type = EXP_TYPE_SPIRAL
 	config_tag = "PENTEX_EXECUTIVE"
 	job_flags = CITY_JOB_FLAGS
 	outfit = /datum/outfit/job/vampire/executive
 
 	alt_titles = list(
-		"Endron Executive",
+		JOB_PENTEX_EXEC,
 		"Endron Regional Manager",
 		"Endron Manager",
 		"Endron Marketing Director",
@@ -38,11 +36,7 @@
 		/datum/job_department/pentex,
 	)
 
-	known_contacts = list(
-		JOB_PENTEX_LEAD,
-		JOB_PENTEX_AFFAIRS,
-		JOB_PENTEX_SEC_CHIEF
-	)
+	tgui_icon = FA_ICON_VIRUSES
 
 	paycheck = PAYCHECK_COMMAND
 	paycheck_department = ACCOUNT_SEC
@@ -57,6 +51,6 @@
 	id = /obj/item/card/pentex/executive
 	uniform =  /obj/item/clothing/under/vampire/pentex_executive_suit
 	shoes = /obj/item/clothing/shoes/vampire/businessblack
-	l_pocket = /obj/item/smartphone // /pentex_exec - todo: subtype
+	l_pocket = /obj/item/smartphone/endron_exec
 	r_pocket = /obj/item/vamp/keys/pentex
 	backpack_contents = list(/obj/item/phone_book=1, /obj/item/card/credit/seneschal=1)

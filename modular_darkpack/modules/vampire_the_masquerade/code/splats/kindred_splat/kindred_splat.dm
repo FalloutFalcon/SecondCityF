@@ -97,11 +97,11 @@
 			tongue?.toxic_foodtypes = ~(GORE | MEAT | RAW) // nagarajas?
 
 	// Set blood type
-	owner.set_blood_type(BLOOD_TYPE_KINDRED)
+	owner.set_blood_type(/datum/blood_type/kindred)
 
-	// Apply temperature damage modifiers
-	owner.physiology.heat_mod *= 2
-	owner.physiology.cold_mod *= 0.25
+	// Apply temperature & burn damage modifiers - Kindred do not get harmed by tempatures, but do by combustion/physical flame damage.
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_HEAT, 2)
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 0.25)
 
 
 /datum/splat/vampire/kindred/on_lose()
@@ -126,9 +126,9 @@
 	// Reset blood type
 	owner.set_blood_type()
 
-	// Reset temperature damage modifiers
-	owner.physiology.heat_mod *= 0.5
-	owner.physiology.cold_mod *= 4
+	// Reset temperature & burn damage modifiers
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_HEAT, 0.5)
+	MODIFY_PHYSIOLOGY(owner, PHYS_COEFF_COLD, 4)
 
 	// Reset bloodpool size from Generation
 	owner.maxbloodpool = initial(owner.maxbloodpool)
@@ -143,13 +143,14 @@
 	. = ..()
 
 	if(COOLDOWN_FINISHED(src, frenzy_roll_cooldown) && COOLDOWN_FINISHED(src, frenzy_target_check_cooldown))
-		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(), owner)
+		var/list/seen = view(DEFAULT_SIGHT_DISTANCE, owner)
+		var/atom/nearby_fire = get_closest_atom(/atom, owner.get_fire_frenzy_targets(seen), owner)
 		if(nearby_fire)
 			owner.trigger_rotschreck(nearby_fire)
 			COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)
 
 		else if(HAS_TRAIT(owner, TRAIT_NEEDS_BLOOD))
-			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(), owner)
+			var/atom/nearby_blood = get_closest_atom(/atom, owner.get_blood_frenzy_targets(seen), owner)
 			if(nearby_blood)
 				owner.trigger_kindred_frenzy(nearby_blood, 4, 0, "The hunger")
 				COOLDOWN_START(src, frenzy_roll_cooldown, 1 SCENES)
@@ -161,7 +162,7 @@
 	SIGNAL_HANDLER
 
 	// Kindred take half "bashing" damage, which is normally blunt damage but includes pointy things like bullets because they're undead
-	if ((damagetype == BRUTE) && (sharpness != SHARP_EDGED))
+	if((damagetype == BRUTE) && (sharpness != SHARP_EDGED))
 		damage_mods += 0.5
 
 /**
@@ -229,15 +230,24 @@
 		return
 
 	kindred.can_be_embraced = FALSE
-	var/obj/item/organ/brain/brain = kindred.get_organ_slot(ORGAN_SLOT_BRAIN) //NO REVIVAL EVER
-	if(brain)
-		brain.organ_flags |= ORGAN_FAILING
 
 	/*
 	if(HAS_TRAIT(src, TRAIT_IN_FRENZY))
 		exit_frenzymod()
 	*/
 	SEND_SOUND(kindred, sound('modular_darkpack/modules/vampire_the_masquerade/sounds/final_death.ogg', volume = 50))
+
+	kindred.ghost()
+	var/mob/dead/observer/erebus_resident = kindred.mind.get_ghost()
+	erebus_resident.mind = null
+
+	ADD_TRAIT(kindred, TRAIT_DECOMPOSED, id)
+
+	for(var/obj/item/organ/raisin as anything in kindred.organs)
+		if(!raisin.decay_factor)
+			continue
+		raisin.damage = raisin.maxHealth
+		raisin.organ_flags |= ORGAN_FAILING
 
 	switch(kindred.chronological_age)
 		if(-INFINITY to 10) //normal corpse

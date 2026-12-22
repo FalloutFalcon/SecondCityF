@@ -8,20 +8,17 @@
 	supervisors = "the Board and the Branch Lead"
 	req_admin_notify = 1
 	minimal_player_age = 25
-	exp_requirements = 50
-	exp_required_type = EXP_TYPE_SPIRAL
 	exp_required_type_department = EXP_TYPE_SPIRAL
-	exp_granted_type = EXP_TYPE_SPIRAL
 	config_tag = "PENTEX_EMPLOYEE"
 	job_flags = CITY_JOB_FLAGS
 	outfit = /datum/outfit/job/vampire/employee
 
 	alt_titles = list(
-		"Endron Employee",
+		JOB_PENTEX_EMPLOYEE,
 		"Endron Janitor",
 		"Endron Secretary",
 		"Endron Researcher",
-		"Endron Labourer"
+		"Endron Labourer",
 	)
 
 	allowed_tribes = list(TRIBE_BLACK_SPIRAL_DANCERS, TRIBE_RONIN)
@@ -34,11 +31,7 @@
 		/datum/job_department/pentex,
 	)
 
-	known_contacts = list(
-		JOB_PENTEX_LEAD,
-		JOB_PENTEX_EXEC,
-		JOB_PENTEX_AFFAIRS
-	)
+	tgui_icon = FA_ICON_BUSINESS_TIME
 
 	paycheck = PAYCHECK_CREW
 	paycheck_department = ACCOUNT_SEC
@@ -55,5 +48,5 @@
 	gloves = /obj/item/clothing/gloves/vampire/work
 	shoes = /obj/item/clothing/shoes/vampire
 	r_pocket = /obj/item/vamp/keys/pentex
-	l_pocket = /obj/item/smartphone // /employee - todo subtype
-	backpack_contents = list(/obj/item/card/credit=1)
+	l_pocket = /obj/item/smartphone/endron_employee
+	backpack_contents = list(/obj/item/card/credit = 1)

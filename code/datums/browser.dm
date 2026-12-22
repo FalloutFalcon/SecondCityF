@@ -428,6 +428,12 @@
 				setting["value"] = (setting["value"] == "Yes") ? "No" : "Yes"
 			if ("ckey")
 				setting["value"] = input(user, "[setting["desc"]]?") in (list("none") + GLOB.directory)
+			// DARKPACK EDIT ADD START - Forces ERT Splats
+			if ("choice")
+				var/new_value = tgui_input_list(user, "[setting["desc"]]?", setting["desc"], setting["choices"], setting["value"])
+				if (!isnull(new_value))
+					setting["value"] = new_value
+			// DARKPACK EDIT ADD END - Forces ERT Splats
 		if (setting["callback"])
 			var/datum/callback/callback = setting["callback"]
 			settings = callback.Invoke(settings)
@@ -484,7 +490,7 @@
 /// called when a browser popup window is closed after registering with proc/onclose()
 /// if a valid atom reference is supplied, call the atom's Topic() with "close=1"
 /// otherwise, just reset the client mob's machine var.
-GAME_VERB_HIDDEN(/client, windowclose, ".windowclose", atomref as text)
+GAME_VERB_NATIVE(/client, windowclose, ".windowclose", null, atomref as text)
 
 	if(atomref == "null")
 		return

@@ -12,7 +12,7 @@
 	var/area/my_area = get_area(src)
 	if(istype(my_area) && my_area.outdoors)
 		if(check_holidays(FESTIVE_SEASON))
-			icon_state = "[initial(icon_state)][rand(1, 11)]-snow"
+			icon_state = "[icon_state]-snow"
 
 		AddElement(/datum/element/swaying, sway_angle = 4, sway_time = 4 SECONDS, pivot_offset = 48)
 
@@ -162,7 +162,7 @@
 	icon = 'modular_darkpack/modules/decor/icons/flora64x64.dmi'
 	pixel_w = -16
 	var/datum/looping_sound/slow_drip/looping_drips
-	var/drip_chance = 75
+	var/drip_chance = 50
 
 /obj/structure/flora/rock/stalagmite/Initialize(mapload)
 	. = ..()

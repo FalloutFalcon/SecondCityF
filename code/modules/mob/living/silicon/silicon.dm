@@ -63,16 +63,17 @@
 	var/static/list/traits_to_apply = list(
 		TRAIT_ADVANCEDTOOLUSER,
 		TRAIT_ASHSTORM_IMMUNE,
+		TRAIT_BRAWLING_KNOCKDOWN_BLOCKED,
+		TRAIT_FENCE_CLIMBER,
 		TRAIT_LITERATE,
 		TRAIT_MADNESS_IMMUNE,
 		TRAIT_MARTIAL_ARTS_IMMUNE,
+		TRAIT_NEVER_CONSIDERED_ALIVE,
 		TRAIT_NOFIRE_SPREAD,
-		TRAIT_BRAWLING_KNOCKDOWN_BLOCKED,
-		TRAIT_FENCE_CLIMBER,
-		TRAIT_SILICON_ACCESS,
-		TRAIT_REAGENT_SCANNER,
-		TRAIT_UNOBSERVANT,
 		TRAIT_NO_SLIP_ALL,
+		TRAIT_REAGENT_SCANNER,
+		TRAIT_SILICON_ACCESS,
+		TRAIT_UNOBSERVANT,
 	)
 
 	add_traits(traits_to_apply, ROUNDSTART_TRAIT)
@@ -80,6 +81,7 @@
 	ADD_TRAIT(src, TRAIT_ANOSMIA, INNATE_TRAIT)
 	RegisterSignal(src, COMSIG_LIVING_ELECTROCUTE_ACT, PROC_REF(on_silicon_shocked))
 	law_ui = new(src)
+	AddElement(/datum/element/damage_threshold, 8, UNARMED_ATTACK)
 
 /mob/living/silicon/Destroy()
 	QDEL_NULL(radio)
@@ -373,4 +375,4 @@
 		. += borg_laws
 
 /mob/living/silicon/get_access()
-	return REGION_ACCESS_ALL_STATION
+	return SSid_access.accesses_by_region[REGION_ALL_STATION]

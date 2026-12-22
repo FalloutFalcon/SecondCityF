@@ -69,10 +69,15 @@
 	channeler = user
 	channeling = TRUE
 
-	// Begin the curse ritual
 	to_chat(user, span_warning("You begin channeling dark energy through [hearts.len] heart[hearts.len > 1 ? "s" : ""]..."))
+	if(!do_after(user, hearts.len * 5)) // 0.5 seconds per heart
+		channeling = FALSE
+		channeler = null
+		curse_target = null
+		return
+
+	// Begin the curse ritual
 	channel_curse(hearts)
-	do_after(hearts.len * 5)
 
 /obj/ritual_rune/thaumaturgy/curse/proc/channel_curse(list/hearts)
 	if(!channeling || !channeler || !curse_target)
@@ -114,6 +119,7 @@
 		if(H.real_name == curse_target)
 			found_target = TRUE
 			H.adjust_agg_loss(25 + activator_bonus)
+			log_combat(last_activator, curse_target, "bloodcursed")
 			playsound(H.loc, 'modular_darkpack/modules/powers/sounds/thaum.ogg', 50, FALSE)
 			to_chat(H, span_warning("You feel dark energy tearing at your very being!"))
 			H.Stun(2)

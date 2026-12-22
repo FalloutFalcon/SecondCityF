@@ -21,6 +21,7 @@
 	verb_ask = "chips curiously"
 	verb_exclaim = "chips loudly"
 	verb_yell = "chips loudly"
+	speed = -0.25
 	faction = list(FACTION_NEUTRAL)
 	ai_controller = /datum/ai_controller/basic_controller/stoat
 	///some commands we obey
@@ -34,6 +35,10 @@
 	)
 	//can this mob breed?
 	var/can_breed = TRUE
+	// DARKPACK EDIT ADD START - Animalism Rework
+	feral_whispers_difficulty = 6
+	beckoning_sound = 'sound/mobs/non-humanoids/stoat/stoat_sounds.ogg'
+	// DARKPACK EDIT ADD END - Animalism Rework
 
 /mob/living/basic/stoat/Initialize(mapload)
 	. = ..()

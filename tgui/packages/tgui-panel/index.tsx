@@ -6,6 +6,7 @@
 
 import './styles/main.scss';
 import './styles/themes/light.scss';
+import './styles/themes/darkpack_vampire.scss'; // DARKPACK EDIT ADD - Vampire Theme
 
 import { createRoot } from 'react-dom/client';
 import { setupGlobalEvents } from 'tgui-core/events';
@@ -49,8 +50,7 @@ function setupApp() {
     left: 'output_browser',
   });
 
-  // Resize the panel to match the non-browser output
-  Byond.winget('output').then((output: { size: string }) => {
+  Byond.winget('output_browser').then((output: { size: string }) => {
     Byond.winset('browseroutput', {
       size: output.size,
     });

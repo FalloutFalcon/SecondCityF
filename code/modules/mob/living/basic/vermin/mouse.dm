@@ -40,6 +40,10 @@
 		/datum/pet_command/follow/start_active,
 		/datum/pet_command/perform_trick_sequence,
 	)
+	// DARKPACK EDIT ADD START - Animalism Rework
+	feral_whispers_difficulty = 7
+	beckoning_sound = 'modular_darkpack/modules/ambience/sounds/nature/rat_squeak_01.ogg'
+	// DARKPACK EDIT ADD END - Animalism Rework
 
 /datum/emote/mouse
 	abstract_type = /datum/emote/mouse
@@ -111,7 +115,7 @@
 /// Kills the rat and changes its icon state to be splatted (bloody).
 /mob/living/basic/mouse/proc/splat()
 	icon_dead = "mouse_[body_color]_splat"
-	adjust_health(maxHealth)
+	adjust_brute_loss(maxHealth)
 
 // On revival, re-add the mouse to the ratcap, or block it if we're at it
 /mob/living/basic/mouse/revive(full_heal_flags = NONE, excess_healing = 0, force_grab_ghost = FALSE)
@@ -220,7 +224,7 @@
 			span_notice("[src] nibbles [cheese]."),
 			span_notice("You nibble [cheese][health < maxHealth ? ", restoring your health" : ""].")
 		)
-		adjust_health(-maxHealth)
+		adjust_brute_loss(-maxHealth)
 
 	// Or, if we're at full health, there's a 10% chance that normal cheese will spawn a new mouse
 	// ...if the rat cap allows us, that is

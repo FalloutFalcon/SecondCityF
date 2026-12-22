@@ -764,6 +764,8 @@
 		/datum/reagent/plantnutriment/robustharvestnutriment,
 		/datum/reagent/plantnutriment/endurogrow,
 		/datum/reagent/plantnutriment/liquidearthquake,
+		/datum/reagent/plantnutriment/chemocultivate,
+		/datum/reagent/plantnutriment/stabilifeed,
 		/datum/reagent/water,
 		/datum/reagent/toxin/plantbgone,
 		/datum/reagent/toxin/plantbgone/weedkiller,
@@ -839,7 +841,7 @@
 		/datum/reagent/toxin,
 		/datum/reagent/toxin/plasma,
 		/datum/reagent/uranium,
-		/datum/reagent/consumable/liquidelectricity/enriched,
+		/datum/reagent/consumable/liquidelectricity,
 		/datum/reagent/medicine/c2/synthflesh,
 	)
 

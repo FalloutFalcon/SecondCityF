@@ -54,6 +54,14 @@
 	if (!source.get_sharpness() && !can_be_blunt)
 		return
 
+	// DARKPACK EDIT CHANGE START - Easy Bleeding Infliction
+	if (LAZYACCESS(modifiers, RIGHT_CLICK) && !user.combat_mode)
+		if (ishuman(victim) && source.force)
+			if (user == victim || user.pulling == victim && user.grab_state >= GRAB_PASSIVE && user.zone_selected != BODY_ZONE_HEAD)
+				INVOKE_ASYNC(src, PROC_REF(start_body_slice), source, victim, user)
+				return COMPONENT_CANCEL_ATTACK_CHAIN
+	// DARKPACK EDIT CHANGE END - Easy Bleeding Infliction
+
 	if (!user.combat_mode)
 		return
 
@@ -118,7 +126,7 @@
 		return CONTEXTUAL_SCREENTIP_SET
 
 	if (ishuman(victim))
-		context[SCREENTIP_CONTEXT_RMB] = "(Combat Mode) Butcher"
+		context[SCREENTIP_CONTEXT_RMB] = "(Non-Combat Mode + Grab) Cut Open (Combat Mode) Butcher" // DARKPACK EDIT CHANGE - Easy Bleeding Infliction
 		return CONTEXTUAL_SCREENTIP_SET
 
 	return NONE
@@ -161,14 +169,17 @@
 		target.drop_organs(user, TRUE)
 		return
 
-	if (!length(target.butcher_drops))
+	var/list/target_butcher_drops = target.get_butcher_drops()
+	if (!LAZYLEN(target_butcher_drops))
 		to_chat(user, span_warning("There is nothing left inside [limb_descriptor]!"))
 		return
 
 	if (target.body_zone == BODY_ZONE_CHEST && target.owner)
 		// Cannot butcher the chest until we hack off all the other limbs
 		for (var/obj/item/bodypart/limb as anything in target.owner.get_bodyparts())
-			if (limb != target && limb.butcher_drops && limb.butcher_replacement)
+			if(limb == target)
+				continue
+			if (LAZYLEN(limb.get_butcher_drops()) && limb.butcher_replacement)
 				to_chat(user, span_warning("You need to butcher all other limbs first!"))
 				return
 
@@ -187,8 +198,8 @@
 	var/list/failures = list()
 	var/list/bonuses = list()
 
-	for (var/obj/item/drop_type as anything in target.butcher_drops)
-		var/amount = target.butcher_drops[drop_type] || 1
+	for (var/obj/item/drop_type as anything in target_butcher_drops)
+		var/amount = target_butcher_drops[drop_type] || 1
 		var/is_stack = ispath(drop_type, /obj/item/stack)
 
 		for (var/i in 1 to amount)
@@ -510,14 +521,16 @@
 /datum/component/butchering/recycler/proc/on_entered(datum/source, atom/movable/arrived, atom/old_loc, list/atom/old_locs)
 	SIGNAL_HANDLER
 
-	if (!isliving(arrived))
-		return
-	var/mob/living/victim = arrived
 	var/obj/machinery/recycler/eater = parent
-	if (eater.safety_mode || (eater.machine_stat & (BROKEN|NOPOWER))) //I'm so sorry.
+	if (eater.can_butcher(arrived))
+		addtimer(CALLBACK(src, PROC_REF(butcher_corpse), arrived), 0)
+
+/// Butchers the corpse a tick after it went in, once it has finished moving, if it's still there.
+/datum/component/butchering/recycler/proc/butcher_corpse(mob/living/victim)
+	var/obj/machinery/recycler/eater = parent
+	if (QDELETED(victim) || victim.loc != eater.loc || !eater.can_butcher(victim))
 		return
-	if (victim.stat == DEAD && (victim.butcher_results || victim.guaranteed_butcher_results))
-		on_butchering(parent, victim)
+	on_butchering(eater, victim)
 
 /datum/component/butchering/mecha
 

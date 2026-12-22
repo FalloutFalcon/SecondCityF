@@ -5,7 +5,6 @@
 	total_positions = -1
 	spawn_positions = -1
 	outfit = /datum/outfit/job/vampire/citizen
-	exp_granted_type = EXP_TYPE_KINDRED
 	config_tag = "CITIZEN"
 	display_order = JOB_DISPLAY_ORDER_CITIZEN
 	departments_list = list(
@@ -16,7 +15,7 @@
 	maximum_immortal_age = 100
 	minimum_masquerade = 0
 	alt_titles = list(
-		"Citizen",
+		JOB_CITIZEN,
 		"Private Investigator",
 		"Private Security",
 		"Tourist",
@@ -35,5 +34,6 @@
 	name = JOB_CITIZEN
 	jobtype = /datum/job/vampire/citizen
 	l_pocket = /obj/item/smartphone
-	backpack_contents = list(/obj/item/card/credit)
+	id = /obj/item/storage/wallet/darkpack
+	wallet_contents = list(/obj/item/card/credit)
 	uses_default_clan_clothes = TRUE

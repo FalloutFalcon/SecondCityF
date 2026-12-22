@@ -8,6 +8,7 @@
 	unarmed_miss_sound = 'sound/items/weapons/etherealmiss.ogg'
 	brute_modifier = 1.25 //ethereal are weak to brute damage
 	head_flags = HEAD_HAIR|HEAD_FACIAL_HAIR|HEAD_EYESPRITES|HEAD_EYEHOLES|HEAD_DEBRAIN
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/chest/ethereal
 	icon_greyscale = 'icons/mob/human/species/ethereal/bodyparts.dmi'
@@ -16,7 +17,7 @@
 	dmg_overlay_type = null
 	brute_modifier = 1.25 //ethereal are weak to brute damages
 	wing_types = null
-	bodypart_traits = list(TRAIT_NO_UNDERWEAR)
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/arm/left/ethereal
 	icon_greyscale = 'icons/mob/human/species/ethereal/bodyparts.dmi'
@@ -30,6 +31,7 @@
 	unarmed_attack_sound = 'sound/items/weapons/etherealhit.ogg'
 	unarmed_miss_sound = 'sound/items/weapons/etherealmiss.ogg'
 	brute_modifier = 1.25 //ethereal are weak to brute damage
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/arm/right/ethereal
 	icon_greyscale = 'icons/mob/human/species/ethereal/bodyparts.dmi'
@@ -43,6 +45,7 @@
 	unarmed_attack_sound = 'sound/items/weapons/etherealhit.ogg'
 	unarmed_miss_sound = 'sound/items/weapons/etherealmiss.ogg'
 	brute_modifier = 1.25 //ethereal are weak to brute damage
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/leg/left/ethereal
 	icon_greyscale = 'icons/mob/human/species/ethereal/bodyparts.dmi'
@@ -52,6 +55,7 @@
 	unarmed_attack_sound = 'sound/items/weapons/etherealhit.ogg'
 	unarmed_miss_sound = 'sound/items/weapons/etherealmiss.ogg'
 	brute_modifier = 1.25 //ethereal are weak to brute damage
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/leg/right/ethereal
 	icon_greyscale = 'icons/mob/human/species/ethereal/bodyparts.dmi'
@@ -61,6 +65,7 @@
 	unarmed_attack_sound = 'sound/items/weapons/etherealhit.ogg'
 	unarmed_miss_sound = 'sound/items/weapons/etherealmiss.ogg'
 	brute_modifier = 1.25 //ethereal are weak to brute damage
+	bodypart_effects = list(/datum/status_effect/grouped/bodypart_effect/ethereal_glow)
 
 /obj/item/bodypart/head/ethereal/lustrous
 	limb_id = SPECIES_ETHEREAL_LUSTROUS

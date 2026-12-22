@@ -6,16 +6,18 @@
 ●●● Arms of the Abyss: Manipulation + Occult (difficulty 7)
 ●●●● Black Metamorphosis: Manipulation + Courage (difficulty 7)
 ●●●●● Tenebrous Form: Passive"}
+	id = DISCIPLINE_OBTENEBRATION
 	icon_state = "obtenebration"
 	clan_restricted = TRUE
 	power_type = /datum/discipline_power/obtenebration
 	signature_clan = VAMPIRE_CLAN_LASOMBRA
 
-/datum/discipline/obtenebration/post_gain()
+/datum/discipline/obtenebration/post_gain(post_gain_applied)
 	. = ..()
-	var/datum/action/ritual_drawing/mysticism/mystic = new()
-	mystic.Grant(owner)
-	mystic.level = level
+	if(!post_gain_applied)
+		var/datum/action/ritual_drawing/mysticism/mystic = new()
+		mystic.Grant(owner)
+		mystic.level = level
 
 /datum/discipline/obtenebration/post_loss()
 	. = ..()
@@ -51,6 +53,7 @@
 	multi_activate = TRUE
 	duration_length = 1 SCENES
 	cooldown_length = 1 TURNS
+	frenzy_usable = FALSE
 
 	var/list/shadows = list() // A list of all active shadows
 	var/datum/action/clear_shadows/cbutton // The button to clear everything
@@ -193,12 +196,12 @@
 	if(owner.get_generation() >= 10)
 		activating = TRUE
 		to_chat(owner, span_warning("Your body starts to meld with the shadows..."))
-		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 	else if(owner.get_generation() <= 9)
 		activating = TRUE
 		to_chat(owner, span_warning("Your body starts to rapidly meld with the shadows..."))
-		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 
 /datum/discipline_power/obtenebration/black_metamorphosis/activate()
@@ -208,7 +211,7 @@
 	switch(roll)
 		if(ROLL_SUCCESS)
 			successful = TRUE
-			owner.physiology.damage_resistance += 60
+			owner.damage_resistance += 60
 			animate(owner, color = "#000000", time = 1 SECONDS, loop = 1)
 			to_chat(owner, span_green("You successfully fuse with the shadows!"))
 		if(ROLL_FAILURE)
@@ -225,7 +228,7 @@
 		return
 	to_chat(owner, span_notice("The shadows fall away from your body."))
 	playsound(owner.loc, 'sound/effects/magic/voidblink.ogg', 50, FALSE)
-	owner.physiology.damage_resistance -= 60
+	owner.damage_resistance -= 60
 	animate(owner, color = initial(owner.color), time = 1 SECONDS, loop = 1)
 
 /datum/discipline_power/obtenebration/tenebrous_form
@@ -242,12 +245,6 @@
 
 	cooldown_length = 1 TURNS
 	var/activating = FALSE
-	var/saved_brute_mod = 1
-	var/saved_burn_mod = 1
-	var/saved_aggravated_mod = 1
-	var/saved_clone_mod = 1
-	var/saved_stamina_mod = 1
-	var/saved_brain_mod = 1
 	var/saved_density
 
 /datum/discipline_power/obtenebration/tenebrous_form/pre_activation_checks()
@@ -260,33 +257,28 @@
 	if(owner.get_generation() >= 10)
 		activating = TRUE
 		to_chat(owner, span_warning("Your body slowly starts to turn into an inky blot of shadow..."))
-		if(do_after(owner, 3 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 3 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 	else if(owner.get_generation() == 9)
 		activating = TRUE
 		to_chat(owner, span_warning("Your body starts to turn into an inky blot of shadow..."))
-		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 2 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 	else if(owner.get_generation() <= 8)
 		activating = TRUE
 		to_chat(owner, span_warning("Your body rapidly starts to turn into an inky blot of shadow..."))
-		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM)))
+		if(do_after(owner, 1 TURNS, timed_action_flags = (IGNORE_USER_LOC_CHANGE | IGNORE_TARGET_LOC_CHANGE | IGNORE_HELD_ITEM), interaction_key = disc_interaction_key))
 			return TRUE
 
 /datum/discipline_power/obtenebration/tenebrous_form/activate()
 	. = ..()
 	activating = FALSE
 	playsound(owner.loc, 'sound/effects/magic/voidblink.ogg', 50, FALSE)
-	saved_brute_mod = owner.physiology.brute_mod
-	owner.physiology.brute_mod = 0
-	saved_burn_mod = owner.physiology.burn_mod
-	owner.physiology.burn_mod = 2
-	saved_aggravated_mod= owner.physiology.aggravated_mod
-	owner.physiology.aggravated_mod = 0
-	saved_stamina_mod = owner.physiology.stamina_mod
-	owner.physiology.stamina_mod = 0
-	saved_brain_mod = owner.physiology.brain_mod
-	owner.physiology.brain_mod = 0
+	MODIFY_PHYSIOLOGY(owner, BRUTE, 0.1)
+	MODIFY_PHYSIOLOGY(owner, BURN, 2)
+	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 0.1)
+	MODIFY_PHYSIOLOGY(owner, STAMINA, 0.1)
+	MODIFY_PHYSIOLOGY(owner, BRAIN, 0.1)
 	animate(owner, color = "#000000", time = 1 SECONDS, loop = 1)
 
 	ADD_TRAIT(owner, TRAIT_STUNIMMUNE, MAGIC_TRAIT)
@@ -305,11 +297,11 @@
 	. = ..()
 	to_chat(owner, span_notice("You return to your normal form."))
 	playsound(owner.loc, 'sound/effects/magic/voidblink.ogg', 50, FALSE)
-	owner.physiology.brute_mod = saved_brute_mod
-	owner.physiology.burn_mod = saved_burn_mod
-	owner.physiology.aggravated_mod = saved_aggravated_mod
-	owner.physiology.stamina_mod = saved_stamina_mod
-	owner.physiology.brain_mod = saved_brain_mod
+	MODIFY_PHYSIOLOGY(owner, BRUTE, 10)
+	MODIFY_PHYSIOLOGY(owner, BURN, 0.5)
+	MODIFY_PHYSIOLOGY(owner, AGGRAVATED, 10)
+	MODIFY_PHYSIOLOGY(owner, STAMINA, 10)
+	MODIFY_PHYSIOLOGY(owner, BRAIN, 10)
 	animate(owner, color = initial(owner.color), time = 1 SECONDS, loop = 1)
 
 	REMOVE_TRAIT(owner, TRAIT_STUNIMMUNE, MAGIC_TRAIT)

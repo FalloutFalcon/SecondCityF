@@ -16,11 +16,11 @@
 		/datum/job_department/society_of_leopold,
 	)
 
+	tgui_icon = FA_ICON_CROSS
 	allowed_splats = list(SPLAT_NONE)
 
-
 /datum/outfit/job/vampire/novice
-	name = "Novice"
+	name = JOB_NOVICE
 	jobtype = /datum/job/vampire/novice
 
 	id = /obj/item/card/hunter
@@ -29,4 +29,14 @@
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	r_pocket = /obj/item/vamp/keys/hunter
 	l_pocket = /obj/item/smartphone/novice
-	backpack_contents = list(/obj/item/camera=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/camera=1, /obj/item/vampirebook/bible=1, /obj/item/card/credit = 1)
+
+
+/datum/outfit/job/vampire/novice/pre_equip(mob/living/carbon/human/H)
+	. = ..()
+	if(H.mind)
+		H.mind.set_holy_role(HOLY_ROLE_DEACON)
+
+/datum/outfit/job/vampire/novice/post_equip(mob/living/carbon/human/H)
+	. = ..()
+	H.grant_language(/datum/language/latin, source = "job")

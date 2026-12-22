@@ -16,8 +16,9 @@
 	var/datum/subsplat/vampire_clan/clan = get_vampire_clan(clan_type)
 	if(!clan)
 		return FALSE
-	for(var/discipline in clan.clan_disciplines) // DARKPACK TODO - reimplement choosing disciplines
-		if(ispath(discipline, /datum/discipline/vicissitude))
+	for(var/discipline in preferences.discipline_levels)
+		var/datum/discipline/player_discipline = text2path(discipline)
+		if(ispath(player_discipline, /datum/discipline/vicissitude))
 			return TRUE
 	return FALSE
 
@@ -33,5 +34,5 @@
 	zulo_icon.scale(32, 32)
 	return zulo_icon
 
-/datum/preference/choiced/zulo_form/apply_to_human(mob/living/carbon/human/target, value)
+/datum/preference/choiced/zulo_form/apply_to_human(mob/living/carbon/human/target, value, datum/preferences/preferences)
 	return

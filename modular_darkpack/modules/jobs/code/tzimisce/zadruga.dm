@@ -17,10 +17,8 @@
 	description = "You were born in servitude to the Master of the Manor: your father served the Voivode, as did his father. Now, you carry their blood, and with it their responsibilities."
 	minimum_masquerade = 2
 
-	known_contacts = list("Prince", "Baron", "Sheriff")
-
 /datum/outfit/job/vampire/zadruga
-	name = "Zadruga"
+	name = JOB_ZADRUGA
 	jobtype = /datum/job/vampire/zadruga
 	id = /obj/item/card/bogatyr
 	glasses = /obj/item/clothing/glasses/vampire/yellow
@@ -28,4 +26,4 @@
 	suit = /obj/item/clothing/suit/vampire/jacket/punk
 	shoes = /obj/item/clothing/shoes/vampire/jackboots
 	l_pocket = /obj/item/smartphone/zadruga
-	backpack_contents = list(/obj/item/vamp/keys/old_clan_tzimisce=1, /obj/item/card/credit=1)
+	backpack_contents = list(/obj/item/vamp/keys/old_clan_tzimisce=1, /obj/item/card/credit = 1)
