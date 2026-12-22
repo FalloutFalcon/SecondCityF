@@ -17,6 +17,9 @@
 	"}
 	text = uppertext(text)
 
+	show_main_maintext_overlay(text) // DARKPACK EDIT ADD - AREAS - (Genericise code to reuse elsewhere.)
+
+/* // DARKPACK EDIT REMOVAL
 	var/atom/movable/screen/spawn_text = new()
 	spawn_text.maptext_height = 64
 	spawn_text.maptext_width = 512
@@ -44,3 +47,4 @@
 	if(player_client && !QDELETED(spawn_text))
 		player_client.screen -= spawn_text
 	qdel(spawn_text)
+*/

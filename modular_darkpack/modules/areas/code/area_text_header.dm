@@ -22,25 +22,6 @@
 	appearance_flags = APPEARANCE_UI_IGNORE_ALPHA
 	screen_loc = "LEFT+1,TOP-3"
 
-/// Displays a typewriter-style spawn text overlay that includes station/area/job name and time
-/client/proc/show_spawn_text_overlay()
-	var/mob_name = mob.name
-	var/job_title = mob.mind?.assigned_role.title || "Unknown"
-
-	var/station_name = station_name()
-	var/area_name = get_area_name(mob, format_text = TRUE) || "Unknown Location"
-	var/time_date = server_timestamp(format = "YYYY-MM-DD hh:mm:ss", ic_time = TRUE)
-
-	var/text = {"
-		[mob_name] - [job_title]
-		[station_name]
-		[area_name]
-		[time_date]
-	"}
-	text = uppertext(text)
-
-	show_main_maintext_overlay(text)
-
 
 /client/proc/show_main_maintext_overlay(text, duration = 5 SECONDS, typewriter = TRUE)
 	set waitfor = FALSE
