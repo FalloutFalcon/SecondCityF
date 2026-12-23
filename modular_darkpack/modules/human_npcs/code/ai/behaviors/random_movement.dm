@@ -85,10 +85,14 @@
 	var/mob/living/pawn = controller.pawn
 	var/atom/station = controller.blackboard[BB_NPC_JOB_STATION]
 	if(QDELETED(station) || pawn.loc != controller.blackboard[BB_CURRENT_HOME])
-		controller.clear_blackboard_key(BB_NPC_FACED_STATION)
 		return AI_BEHAVIOR_FAILED
 
-	if(station != controller.blackboard[BB_NPC_FACED_STATION])
+	if(HAS_TRAIT(pawn, TRAIT_THINKING_IN_CHARACTER))
+		return AI_BEHAVIOR_SUCCEEDED
+
+	var/station_dir = get_dir(pawn, station)
+	if(ISDIAGONALDIR(station_dir))
+		station_dir = abs(station.x - pawn.x) < abs(station.y - pawn.y) ? NSCOMPONENT(station_dir) : EWCOMPONENT(station_dir)
+	if(pawn.dir != station_dir)
 		pawn.face_atom(station)
-		controller.set_blackboard_key(BB_NPC_FACED_STATION, station)
 	return AI_BEHAVIOR_SUCCEEDED

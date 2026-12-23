@@ -22,7 +22,6 @@
 
 /// Current marked object for NPC interaction.
 #define BB_NPC_JOB_STATION "BB_npc_job_station"
-#define BB_NPC_FACED_STATION "BB_npc_faced_station"
 
 #define BB_CURRENT_CLEAN_TARGET "BB_current_clean_target"
 #define BB_CLEANABLE_TARGETS "BB_cleanable_targets"
