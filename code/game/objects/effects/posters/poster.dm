@@ -326,6 +326,12 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/poster/random, 32)
 	poster_item_desc = "Used to create a convincing illusion of a different background."
 	never_random = TRUE
 
+// DARKPACK EDIT ADD START
+/obj/structure/sign/poster/greenscreen/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_GREENSCREEN, INNATE_TRAIT)
+// DARKPACK EDIT ADD END
+
 MAPPING_DIRECTIONAL_HELPERS(/obj/structure/sign/poster/greenscreen, 32)
 
 #undef PLACE_SPEED

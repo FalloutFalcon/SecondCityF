@@ -16,3 +16,6 @@
 #define FRENZY_TRAIT "frenzy" // FRENZY
 
 #define ZONE_TRAIT "zone_trait"
+
+/// Gets ignored or alphaed out by cameras
+#define TRAIT_GREENSCREEN "greenscreen"

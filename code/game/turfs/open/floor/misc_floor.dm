@@ -213,6 +213,12 @@
 	name = "greenscreen"
 	icon_state = "green"
 
+// DARKPACK EDIT ADD START
+/turf/open/floor/greenscreen/Initialize(mapload)
+	. = ..()
+	ADD_TRAIT(src, TRAIT_GREENSCREEN, INNATE_TRAIT)
+// DARKPACK EDIT ADD END
+
 /turf/open/floor/plastic
 	name = "plastic floor"
 	desc = "Cheap, lightweight flooring. Melts easily."

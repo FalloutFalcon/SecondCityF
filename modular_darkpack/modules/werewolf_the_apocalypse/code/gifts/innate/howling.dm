@@ -1,7 +1,7 @@
 /datum/action/cooldown/power/gift/howling
 	name = "Howl"
 	desc = "The werewolf may send her howl far beyond the normal range of hearing and communicate a single word or concept to all other Garou across the city."
-	button_icon_state = "call_of_the_wyld"
+	// button_icon_state = "call_of_the_wyld" // I dont like this not having its own icon..
 	rage_cost = 1
 	check_flags = AB_CHECK_CONSCIOUS
 	innate_ability = TRUE
